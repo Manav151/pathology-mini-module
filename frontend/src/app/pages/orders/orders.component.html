@@ -1,6 +1,5 @@
 <div class="card">
   <h2>Create Test Order</h2>
-  <p class="subtitle">Create a lab request and auto-assign a unique order number.</p>
 
   @if (successMsg()) {
     <div class="alert alert-success">{{ successMsg() }}</div>
@@ -36,16 +35,16 @@
       </div>
 
       <div class="form-group">
-        <label for="testId">Select Test *</label>
+        <label for="testId">Pathology Test *</label>
         <select id="testId" name="testId" [(ngModel)]="order.testId" required>
-          <option [ngValue]="null" disabled>-- Choose a pathology test --</option>
+          <option [ngValue]="null" disabled>-- Select test --</option>
           @for (t of tests(); track t.id) {
             <option [ngValue]="t.id">{{ t.name }} ({{ t.code }}) - Rs. {{ t.price }}</option>
           }
         </select>
         @if (tests().length === 0) {
           <div class="hint">
-            No tests defined yet. <a routerLink="/tests">Add a test first</a>.
+            No tests yet. <a routerLink="/tests">Add a test first</a>.
           </div>
         }
       </div>
@@ -70,10 +69,7 @@
 
 <div class="card">
   <div class="section-header">
-    <div>
-      <h2>{{ showAll() ? 'All Orders' : "Today's Orders" }}</h2>
-      <p class="subtitle">Total orders: {{ orders().length }}</p>
-    </div>
+    <h2>{{ showAll() ? 'All Orders' : "Today's Orders" }} ({{ orders().length }})</h2>
 
     <div class="filter-btns">
       <button
@@ -101,7 +97,7 @@
     <p class="empty-msg">Loading orders...</p>
   } @else if (orders().length === 0) {
     <p class="empty-msg">
-      {{ showAll() ? 'No orders created yet.' : 'No orders for today.' }}
+      {{ showAll() ? 'No orders found.' : 'No orders for today.' }}
     </p>
   } @else {
     <div class="table-wrap">
@@ -149,7 +145,7 @@
                     [routerLink]="['/results']"
                     [queryParams]="{ viewOrderId: o.id }"
                   >
-                    View Result
+                    View Report
                   </a>
                 }
               </td>
